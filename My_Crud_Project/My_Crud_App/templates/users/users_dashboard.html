@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+<div class="container my-5">
+<div id="carousel_products" class="carousel slide">
+  <div class="carousel-inner">
+    {% for products in carousel_products %}
+    <div class="carousel-item active">
+      <img scr="{{ products.image.url }}" class="d-block w-100" alt="{{ products.name }}"style="height=450px; object-fit: cover"></img>
+      <div class="carousel-caption d-none d-md-block bg-dark">
+        <h5>{{ products.name }}</h5>
+        <p>{{ products.price }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carousel_products" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carousel_products" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+</div>
+<div class="container mt-5">
+    <h1 class="text-center mb-4">User Dashboard</h1>
+    <p class="text-center">Welcome, {{ user.username }}!</p>
+    <div class="row">
+        {% for product in products %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="card-text">{{ product.description }}</p>
+                    <p class="card-text"><strong>Price:</strong> <span>${{ product.price }}</span></p>
+                    <a href="#" class="btn btn-outline-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+</div>
+{% endblock %}
